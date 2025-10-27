@@ -1,34 +1,26 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
+import Student from './components/Student'
 
 function App() {
-  const [count, setCount] = useState(0)
+
+  const students = [
+    { name: 'Elon Musk', email: 'elonmusk@gmail.com' },
+    { name: 'Bill Gates', email: 'billgates@gmail.com' },
+    { name: 'Mark Zuckerberg', email: 'markzuckerberg@gmail.com' },
+    { name: 'Sundar Pichai', email: 'sundarpichai@gmail.com' },
+    { name: 'Tim Cook', email: 'timcook@gmail.com' },
+    { name: 'Larry Page', email: 'larrypage@gmail.com' },
+    { name: 'Sergey Brin', email: 'sergeybrin@gmail.com' },
+    { name: 'Warren Buffett', email: 'warrenbuffett@gmail.com' },
+    { name: 'Steve Jobs', email: 'stevejobs@gmail.com' },
+    { name: 'Jeff Bezos', email: 'jeffbezos@gmail.com' }
+  ]
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <div className='max-w-7xl px-10 mx-auto'>
+      {students.map((item, index) => <Student key={index} student={item} />)}
+
+    </div>
   )
 }
 
